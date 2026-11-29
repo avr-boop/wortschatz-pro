@@ -22,12 +22,12 @@ const state = {
   learned: loadLearnedFromStorage(),
   sectionData: {}, // { sectionId: Entry[] }
   sectionCounts: {
-    trennbare_verben: 1800,
-    untrennbare_verben: 1500,
-    nomen: 3200,
-    adjektive: 1600,
+    trennbare_verben: 473,
+    untrennbare_verben: 323,
+    nomen: 453,
+    adjektive: 406,
     adverbien: 1000,
-    andere_wortarten: 900,
+    andere_wortarten: 874,
   },
   filteredWords: [],
   renderPage: 0,

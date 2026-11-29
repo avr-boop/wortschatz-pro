@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="WortSchatz Pro – Interaktives deutsches Vokabular für A2–B2 Lernende mit über 10.000 Wörtern, Lernkarten und Audio." />
+  <meta name="theme-color" content="#1e1b4b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>WortSchatz Pro — A2–B2 Deutschvokabular</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Skip link for accessibility -->
+  <a class="skip-link" href="#main-content">Zum Hauptinhalt springen</a>
+
+  <!-- Top Header -->
+  <header class="app-header" role="banner">
+    <div class="header-inner">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="url(#brandGrad)"/>
+          <path d="M8 24 L14 12 L20 22 L23 16 L28 24" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="27" cy="11" r="3" fill="#a78bfa"/>
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="36" y2="36">
+              <stop offset="0%" stop-color="#4f46e5"/>
+              <stop offset="100%" stop-color="#7c3aed"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="brand-name">WortSchatz<span class="brand-accent"> Pro</span></span>
+      </div>
+
+      <div class="header-controls">
+        <!-- Search -->
+        <div class="search-wrapper" role="search">
+          <label for="global-search" class="sr-only">Wörter suchen</label>
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M13 13 L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input type="search" id="global-search" class="search-input" placeholder="Wörter suchen…" autocomplete="off" spellcheck="false" />
+          <kbd class="search-shortcut" aria-hidden="true">/</kbd>
+        </div>
+
+        <!-- View toggle -->
+        <div class="view-toggle" role="group" aria-label="Ansicht wechseln">
+          <button id="btn-card-view" class="view-btn active" title="Kartenansicht" aria-pressed="true">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5"/></svg>
+          </button>
+          <button id="btn-list-view" class="view-btn" title="Listenansicht" aria-pressed="false">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="4" width="16" height="2" rx="1"/><rect x="2" y="9" width="16" height="2" rx="1"/><rect x="2" y="14" width="16" height="2" rx="1"/></svg>
+          </button>
+        </div>
+
+        <!-- Level filter -->
+        <div class="level-filter" role="group" aria-label="CEFR-Level filtern">
+          <button class="level-btn active" data-level="all" aria-pressed="true">Alle</button>
+          <button class="level-btn" data-level="A2" aria-pressed="false">A2</button>
+          <button class="level-btn" data-level="B1" aria-pressed="false">B1</button>
+          <button class="level-btn" data-level="B2" aria-pressed="false">B2</button>
+        </div>
+
+        <!-- Progress summary -->
+        <div class="progress-summary" aria-live="polite" aria-label="Lernfortschritt">
+          <span id="total-learned" class="progress-num">0</span>
+          <span class="progress-sep">/</span>
+          <span id="total-words" class="progress-num">10000</span>
+          <span class="progress-label">gelernt</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section Navigation Tabs -->
+  <nav class="section-nav" role="navigation" aria-label="Wortschatz-Kategorien">
+    <div class="section-nav-inner">
+      <button class="section-tab active" data-section="trennbare_verben" id="tab-trennbare_verben" role="tab" aria-selected="true" aria-controls="main-content">
+        <span class="tab-icon">⚡</span>
+        <span class="tab-label">Trennbare Verben</span>
+        <span class="tab-badge" id="badge-trennbare_verben">1800</span>
+        <span class="tab-progress-bar"><span class="tab-progress-fill" id="progress-trennbare_verben" style="width:0%"></span></span>
+      </button>
+      <button class="section-tab" data-section="untrennbare_verben" id="tab-untrennbare_verben" role="tab" aria-selected="false" aria-controls="main-content">
+        <span class="tab-icon">🔗</span>
+        <span class="tab-label">Untrennbare Verben</span>
+        <span class="tab-badge" id="badge-untrennbare_verben">1500</span>
+        <span class="tab-progress-bar"><span class="tab-progress-fill" id="progress-untrennbare_verben" style="width:0%"></span></span>
+      </button>
+      <button class="section-tab" data-section="nomen" id="tab-nomen" role="tab" aria-selected="false" aria-controls="main-content">
+        <span class="tab-icon">📚</span>
+        <span class="tab-label">Nomen</span>
+        <span class="tab-badge" id="badge-nomen">3200</span>
+        <span class="tab-progress-bar"><span class="tab-progress-fill" id="progress-nomen" style="width:0%"></span></span>
+      </button>
+      <button class="section-tab" data-section="adjektive" id="tab-adjektive" role="tab" aria-selected="false" aria-controls="main-content">
+        <span class="tab-icon">🎨</span>
+        <span class="tab-label">Adjektive</span>
+        <span class="tab-badge" id="badge-adjektive">1600</span>
+        <span class="tab-progress-bar"><span class="tab-progress-fill" id="progress-adjektive" style="width:0%"></span></span>
+      </button>
+      <button class="section-tab" data-section="adverbien" id="tab-adverbien" role="tab" aria-selected="false" aria-controls="main-content">
+        <span class="tab-icon">🔄</span>
+        <span class="tab-label">Adverbien</span>
+        <span class="tab-badge" id="badge-adverbien">1000</span>
+        <span class="tab-progress-bar"><span class="tab-progress-fill" id="progress-adverbien" style="width:0%"></span></span>
+      </button>
+      <button class="section-tab" data-section="andere_wortarten" id="tab-andere_wortarten" role="tab" aria-selected="false" aria-controls="main-content">
+        <span class="tab-icon">🌐</span>
+        <span class="tab-label">Andere Wortarten</span>
+        <span class="tab-badge" id="badge-andere_wortarten">900</span>
+        <span class="tab-progress-bar"><span class="tab-progress-fill" id="progress-andere_wortarten" style="width:0%"></span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main id="main-content" class="main" role="main" aria-live="polite">
+    <!-- Section header -->
+    <div class="section-header">
+      <div class="section-info">
+        <h1 id="section-title" class="section-title">Trennbare Verben</h1>
+        <p id="section-subtitle" class="section-subtitle">Separable verbs with prefix · stem · conjugation metadata</p>
+      </div>
+      <div class="section-stats">
+        <span id="filtered-count" class="stat-pill">1800 Wörter</span>
+        <span id="learned-count-section" class="stat-pill learned-pill">0 gelernt</span>
+        <button id="btn-shuffle" class="icon-btn" title="Zufällige Reihenfolge" aria-label="Karten mischen">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h3l3 8h5M14 6h3M3 14h3l1-2.5M14 10l3-4-3-4"/></svg>
+        </button>
+        <button id="btn-reset-section" class="icon-btn" title="Fortschritt zurücksetzen" aria-label="Abschnitt zurücksetzen">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10a6 6 0 1 0 1-3M4 4v3h3"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading skeleton -->
+    <div id="loading-skeleton" class="loading-skeleton" aria-hidden="true" aria-label="Lädt…">
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+    </div>
+
+    <!-- Card/List container -->
+    <div id="words-container" class="words-container card-view" role="list" aria-label="Vokabelkarten"></div>
+
+    <!-- Virtual scroll sentinel -->
+    <div id="scroll-sentinel" class="scroll-sentinel" aria-hidden="true"></div>
+
+    <!-- Empty state -->
+    <div id="empty-state" class="empty-state" hidden>
+      <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+        <circle cx="40" cy="40" r="36" stroke="var(--color-border)" stroke-width="2"/>
+        <path d="M28 44c2 4 6 7 12 7s10-3 12-7" stroke="var(--color-text-muted)" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="31" cy="34" r="2.5" fill="var(--color-text-muted)"/>
+        <circle cx="49" cy="34" r="2.5" fill="var(--color-text-muted)"/>
+      </svg>
+      <p>Keine Wörter gefunden</p>
+      <p class="empty-hint">Versuche einen anderen Suchbegriff oder Level-Filter</p>
+    </div>
+  </main>
+
+  <!-- Card detail modal -->
+  <dialog id="card-modal" class="card-modal" aria-modal="true" aria-labelledby="modal-word-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-content">
+      <button id="modal-close" class="modal-close" aria-label="Schließen">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5 L15 15 M15 5 L5 15" stroke-linecap="round"/></svg>
+      </button>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </dialog>
+
+  <!-- Toast notifications -->
+  <div id="toast-container" class="toast-container" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- PWA install prompt -->
+  <div id="install-banner" class="install-banner" hidden>
+    <div class="install-banner-inner">
+      <svg class="install-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2v13M7 10l5 5 5-5M4 20h16"/></svg>
+      <span>WortSchatz Pro als App installieren</span>
+      <button id="btn-install" class="btn-primary btn-sm">Installieren</button>
+      <button id="btn-install-dismiss" class="btn-ghost btn-sm" aria-label="Installationsbanner schließen">✕</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

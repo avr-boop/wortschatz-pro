@@ -1,0 +1,60 @@
+{
+  "version": "1.0.0",
+  "total": 10000,
+  "sections": [
+    {
+      "id": "trennbare_verben",
+      "title": "Trennbare Verben",
+      "subtitle": "Separable verbs with prefix · stem · conjugation metadata",
+      "file": "data/trennbare_verben.json",
+      "count": 1800,
+      "icon": "⚡",
+      "color": "#4f46e5"
+    },
+    {
+      "id": "untrennbare_verben",
+      "title": "Untrennbare Verben",
+      "subtitle": "Inseparable verbs with prefix groups and case government",
+      "file": "data/untrennbare_verben.json",
+      "count": 1500,
+      "icon": "🔗",
+      "color": "#7c3aed"
+    },
+    {
+      "id": "nomen",
+      "title": "Nomen (A2–B2)",
+      "subtitle": "Nouns with article · plural · genitive — gender color-coded",
+      "file": "data/nomen.json",
+      "count": 3200,
+      "icon": "📚",
+      "color": "#0ea5e9"
+    },
+    {
+      "id": "adjektive",
+      "title": "Adjektive",
+      "subtitle": "Adjectives with comparative · superlative · antonym",
+      "file": "data/adjektive.json",
+      "count": 1600,
+      "icon": "🎨",
+      "color": "#ec4899"
+    },
+    {
+      "id": "adverbien",
+      "title": "Adverbien",
+      "subtitle": "Adverbs classified by type: temporal, kausal, modal, lokal, konzessiv",
+      "file": "data/adverbien.json",
+      "count": 1000,
+      "icon": "🔄",
+      "color": "#10b981"
+    },
+    {
+      "id": "andere_wortarten",
+      "title": "Andere Wortarten & Redemittel",
+      "subtitle": "Konnektoren · Präpositionen · Modalpartikeln · Funktionsverbgefüge",
+      "file": "data/andere_wortarten.json",
+      "count": 900,
+      "icon": "🌐",
+      "color": "#f59e0b"
+    }
+  ]
+}

@@ -519,14 +519,7 @@ export function getSvgScene(svgKey, svgAccent = '#6366f1') {
   // Return an <img> tag that falls back to inline SVG if the remote fetch fails
   return `<img src="${remoteUrl}" alt="${svgKey}" onerror="this.outerHTML='${fallback}'" style="width:100%;height:auto"/>`;
 }
-  const scene = SVG_SCENES[svgKey];
-  return scene ? scene(svgAccent) : fallbackSvg(svgAccent);
-}
 
-/**
- * Get all available SVG keys.
- * @returns {string[]}
- */
 export function getAllSvgKeys() {
   return Object.keys(SVG_SCENES);
 }

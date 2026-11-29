@@ -6,7 +6,7 @@
  *   - JSON data files: Network-first with cache fallback
  */
 
-const CACHE_VERSION = 'v1.0.0';
+const CACHE_VERSION = 'v1.0.1';
 const STATIC_CACHE = `wsp-static-${CACHE_VERSION}`;
 const DATA_CACHE = `wsp-data-${CACHE_VERSION}`;
 

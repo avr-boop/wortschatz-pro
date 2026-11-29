@@ -1,46 +1,43 @@
-import json, random, uuid, os
+import os, json, uuid, glob, importlib.util
 
-# Simple adverb pool – replace with real data later
-ADVERBS = [
-    ('heute', 'today'),
-    ('morgen', 'tomorrow'),
-    ('gestern', 'yesterday'),
-    ('oft', 'often'),
-    ('selten', 'rarely'),
-    ('schnell', 'quickly'),
-    ('langsam', 'slowly'),
-    ('genau', 'exactly'),
-    ('bald', 'soon'),
-    ('spät', 'late'),
-    ('früh', 'early'),
-    ('draußen', 'outside'),
-    ('drinnen', 'inside'),
-    ('hier', 'here'),
-    ('dort', 'there')
-]
-
-TARGET_COUNT = 1000  # approximate number of adverb entries
-
-os.makedirs('data', exist_ok=True)
-
+# Generate adverb entries from bank files
 entries = []
-for i in range(TARGET_COUNT):
-    de, en = random.choice(ADVERBS)
-    entry = {
-        "id": str(uuid.uuid4()),
-        "german": de,
-        "english": en,
-        "type": "adverb",
-        "example": {
-            "de": f"Ich komme {de}.",
-            "en": f"I will come {en}."
-        },
-        "svg_key": f"adverb_{i}"
-    }
-    entries.append(entry)
 
-output_path = os.path.join('data', 'adverbien.json')
-with open(output_path, 'w', encoding='utf-8') as f:
+# Load adverb bank files
+bank_files = glob.glob(os.path.join(os.path.dirname(__file__), 'banks', 'adverbien_*.py'))
+for bank_path in bank_files:
+    spec = importlib.util.spec_from_file_location('bank', bank_path)
+    bank = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bank)
+    for line in getattr(bank, 'WORDS', []):
+        parts = line.split('|')
+        if len(parts) != 7:
+            continue
+        german, english, level, grammar_meta, example_de, example_en, svg_key = parts
+        # Extract sub_type from grammar_meta if present (e.g., "Typ: temporal")
+        sub_type = ''
+        for part in grammar_meta.split('·'):
+            part = part.strip()
+            if part.lower().startswith('typ:'):
+                sub_type = part.split(':', 1)[1].strip()
+        entry = {
+            'id': str(uuid.uuid4()),
+            'german': german,
+            'english': english,
+            'level': level,
+            'grammar_meta': grammar_meta,
+            'example_de': example_de,
+            'example_en': example_en,
+            'svg_key': svg_key,
+            'category': 'adverbien',
+            'sub_type': sub_type,
+            'sub_type_extra': ''
+        }
+        entries.append(entry)
+
+# Write out JSON dataset
+os.makedirs('data', exist_ok=True)
+with open('data/adverbien.json', 'w', encoding='utf-8') as f:
     json.dump(entries, f, ensure_ascii=False, indent=2)
 
-print(f"Generated {len(entries)} adverb entries → {output_path}")
+print(f"Generated {len(entries)} adverb entries")

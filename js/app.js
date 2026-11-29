@@ -15,7 +15,7 @@ const SEARCH_DEBOUNCE_MS = 200;
 
 // ---- State ----
 const state = {
-  currentSection: 'trennbare_verben',
+  currentSection: null,
   viewMode: 'card', // 'card' | 'list'
   levelFilter: 'all', // 'all' | 'A2' | 'B1' | 'B2'
   searchQuery: '',
@@ -102,7 +102,24 @@ async function loadSection(sectionId) {
     const url = `${DATA_BASE}${sectionId}.json`;
     const resp = await fetch(url);
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    const data = await resp.json();
+    let data = await resp.json();
+    // Normalize entries: ensure required fields exist and clean typos
+    data = data.map(entry => {
+      return {
+        id: entry.id ?? "",
+        german: entry.german ?? "",
+        english: entry.english ?? "",
+        level: entry.level ?? "",
+        grammar_meta: entry.grammar_meta ?? "",
+        example_de: (entry.example_de ?? "").replace(/to to/g, "to"),
+        example_en: (entry.example_en ?? "").replace(/to to/g, "to"),
+        svg_key: entry.svg_key ?? "",
+        article: entry.article ?? "",
+        sub_type: entry.sub_type ?? "",
+        display_title: entry.display_title ?? entry.german ?? "",
+        category: entry.category || sectionId,
+      };
+    });
     state.sectionData[sectionId] = data;
     // Update count badge with actual count
     const badge = $(`badge-${sectionId}`);

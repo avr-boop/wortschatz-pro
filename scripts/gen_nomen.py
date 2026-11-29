@@ -1,39 +1,57 @@
-import json, random, uuid, os
+import os, json, uuid, glob, importlib.util
 
-# Simple noun pool – replace with real data later
-NOUNS = [
-    ('der Hund', 'dog', 'der'),
-    ('die Katze', 'cat', 'die'),
-    ('das Haus', 'house', 'das'),
-    ('der Baum', 'tree', 'der'),
-    ('die Stadt', 'city', 'die'),
-    ('das Buch', 'book', 'das'),
-    ('der Freund', 'friend', 'der'),
-    ('die Zeitung', 'newspaper', 'die'),
-    ('das Auto', 'car', 'das'),
-    ('der Lehrer', 'teacher', 'der'),
-]
-
-LEVELS = ['A2', 'B1', 'B2']
-TARGET_COUNT = 3200
+# Generate noun entries from bank files
 entries = []
-while len(entries) < TARGET_COUNT:
-    german, english, gender = random.choice(NOUNS)
-    entry = {
-        "id": str(uuid.uuid4()),
-        "german": german,
-        "english": english,
-        "level": random.choice(LEVELS),
-        "example_de": f"Ich sehe {german} im Park.",
-        "example_en": f"I see a {english} in the park.",
-        "metadata": {
-            "gender": gender,
-            "type": "nomen"
-        }
-    }
-    entries.append(entry)
 
+# Load bank files
+bank_files = glob.glob(os.path.join(os.path.dirname(__file__), 'banks', 'nomen_*.py'))
+for bank_path in bank_files:
+    spec = importlib.util.spec_from_file_location('bank', bank_path)
+    bank = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bank)
+    for line in getattr(bank, 'WORDS', []):
+        parts = line.split('|')
+        if len(parts) != 7:
+            continue
+        german, english, level, grammar_meta, example_de, example_en, svg_key = parts
+        # Extract article and noun base
+        article = ''
+        noun = german
+        for art in ('der ', 'die ', 'das '):
+            if german.startswith(art):
+                article = art.strip()
+                noun = german[len(art):]
+                break
+        # Extract plural and genitive from grammar_meta if present
+        plural = ''
+        genitive = ''
+        # Expected format: "Plural: ...; Genitive: ..."
+        for part in grammar_meta.split(';'):
+            part = part.strip()
+            if part.lower().startswith('plural:'):
+                plural = part.split(':', 1)[1].strip()
+            elif part.lower().startswith('genitive:'):
+                genitive = part.split(':', 1)[1].strip()
+        entry = {
+            'id': str(uuid.uuid4()),
+            'german': german,
+            'english': english,
+            'level': level,
+            'grammar_meta': grammar_meta,
+            'example_de': example_de,
+            'example_en': example_en,
+            'svg_key': svg_key,
+            'category': 'nomen',
+            'article': article,
+            'plural': plural,
+            'genitive': genitive,
+            'sub_type': ''
+        }
+        entries.append(entry)
+
+# Write out JSON dataset
 os.makedirs('data', exist_ok=True)
 with open('data/nomen.json', 'w', encoding='utf-8') as f:
     json.dump(entries, f, ensure_ascii=False, indent=2)
-print(f"Generated {len(entries)} nouns entries")
+
+print(f"Generated {len(entries)} noun entries")
